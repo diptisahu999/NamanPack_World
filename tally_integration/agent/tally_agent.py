@@ -105,17 +105,26 @@ class TallyAgent:
                 logger.warning("Structure request %s failed: %s", key, e)
                 if key in ("groups", "ledgers"):
                     return
+
+        logger.info("Exporting steps from Tally...")
         steps = []
         for key, xml in hb.get("pull_plan") or []:
             try:
-                steps.append([key, self._call_tally(xml) if xml else None])
+                raw_xml = self._call_tally(xml) if xml else None
+                steps.append([key, raw_xml])
+                if raw_xml:
+                    logger.info("Exported step '%s' (%d bytes)", key, len(raw_xml))
             except Exception as e:
                 logger.error("Pull step %s failed: %s", key, e)
                 return
+
+        logger.info("Relaying all data to Odoo (this may take 1-2 minutes for large datasets)...")
         res = self._call_odoo("/tally/agent/push", {"structure": structure, "steps": steps}, timeout=1800)
         if res:
             logger.info("Pull relayed: %s record(s) processed, failed steps: %s",
                         res.get("processed"), res.get("failed"))
+        else:
+            logger.error("Failed to relay pull to Odoo")
 
     def push_to_tally(self):
         """Import pending Odoo changes into Tally and acknowledge with identity."""
