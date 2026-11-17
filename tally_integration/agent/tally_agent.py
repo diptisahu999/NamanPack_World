@@ -80,7 +80,7 @@ class TallyAgent:
             return None
         return result
 
-    def _call_tally(self, xml_payload, timeout=300):
+    def _call_tally(self, xml_payload, timeout=900):
         req = urllib.request.Request(self.tally_url, data=(xml_payload or "").encode("utf-8"),
                                      method="POST", headers={"Content-Type": "text/xml;charset=utf-8"})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
