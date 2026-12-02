@@ -7,7 +7,11 @@
     'data': [
         'views/web_layout_templates.xml',
     ],
-    'assets': {},
+    'assets': {
+        'web.assets_backend': [
+            'naman_custom_layout/static/src/css/rupee_icon.css',
+        ],
+    },
     'installable': True,
     'application': False,
     'auto_install': False,

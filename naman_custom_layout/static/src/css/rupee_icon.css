@@ -1,0 +1,5 @@
+/* Replace all FontAwesome dollar ($) icons with Rupee (₹) across Odoo backend */
+.fa-usd:before,
+.fa-dollar:before {
+    content: "\f156" !important;
+}
