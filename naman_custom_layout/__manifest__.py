@@ -10,6 +10,7 @@
     'assets': {
         'web.assets_backend': [
             'naman_custom_layout/static/src/css/rupee_icon.css',
+            'naman_custom_layout/static/src/css/hide_support_systray.css',
         ],
     },
     'installable': True,

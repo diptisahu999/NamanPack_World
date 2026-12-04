@@ -1,0 +1,4 @@
+/* Hide Cybrosys Support systray button from top bar for all users */
+.o_client_support_systray {
+    display: none !important;
+}
