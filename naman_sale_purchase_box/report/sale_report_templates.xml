@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="report_saleorder_document_inherit_box" inherit_id="sale.report_saleorder_document">
-        <xpath expr="//th[@name='th_quantity']" position="after">
+        <xpath expr="//th[@name='th_quantity']" position="before">
             <th name="th_box" class="text-end"><span>Box</span></th>
         </xpath>
-        <xpath expr="//td[@name='td_product_quantity']" position="after">
+        <xpath expr="//td[@name='td_product_quantity']" position="before">
             <td name="td_box" class="text-end">
                 <span t-field="line.x_qtty_box"/>
             </td>
