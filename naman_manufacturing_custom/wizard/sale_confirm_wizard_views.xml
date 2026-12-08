@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_naman_sale_confirm_wizard_form" model="ir.ui.view">
+        <field name="name">naman.sale.confirm.wizard.form</field>
+        <field name="model">naman.sale.confirm.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Confirm Sales Order — Select Fulfillment">
+                <group>
+                    <field name="order_id" readonly="1" force_save="1"/>
+                    <field name="fulfillment_type" widget="radio"/>
+                    <field name="all_available" invisible="1"/>
+                    <field name="has_bom_products" invisible="1"/>
+                </group>
+
+                <div class="alert alert-info" role="alert" invisible="not has_bom_products">
+                    <strong>Manufacturing (BoM) Products:</strong>
+                    <field name="bom_product_names" readonly="1" class="oe_inline"/>
+                    will automatically create Manufacturing Orders.
+                </div>
+
+                <div class="alert alert-success" role="alert"
+                     invisible="fulfillment_type != 'purchase' or not all_available">
+                    <strong>All non-BoM products are available in stock!</strong>
+                    No Purchase RFQ is needed. Clicking Confirm will confirm the Sales Order.
+                </div>
+
+                <div class="alert alert-warning" role="alert"
+                     invisible="fulfillment_type != 'purchase' or all_available">
+                    <strong>Some non-BoM products are not available in stock.</strong>
+                    A Purchase RFQ will be created for the shortage quantities below.
+                </div>
+
+                <field name="line_ids" invisible="fulfillment_type != 'purchase'">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="product_id" readonly="1" force_save="1"/>
+                        <field name="ordered_qty" readonly="1" force_save="1"/>
+                        <field name="available_qty" readonly="1" force_save="1"/>
+                        <field name="shortage_qty" readonly="1" force_save="1"/>
+                        <field name="uom_id" readonly="1" force_save="1"/>
+                        <field name="availability_status" widget="badge"
+                               decoration-success="availability_status == 'available'"
+                               decoration-danger="availability_status == 'shortage'"/>
+                    </list>
+                </field>
+
+                <footer>
+                    <button name="action_confirm_order" string="Confirm" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
