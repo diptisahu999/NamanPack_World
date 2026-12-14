@@ -155,6 +155,9 @@ class ReportPartnerLedger(models.AbstractModel):
 
         self.env.cr.execute(query, tuple(params))
         partner_ids = [res['partner_id'] for res in self.env.cr.dictfetchall()]
+        if data['form'].get('partner_id'):
+            selected_pid = data['form']['partner_id']
+            partner_ids = [pid for pid in partner_ids if pid == selected_pid]
 
         partners = obj_partner.browse(partner_ids)
         partners = sorted(partners, key=lambda x: (x.ref or '', x.name or ''))

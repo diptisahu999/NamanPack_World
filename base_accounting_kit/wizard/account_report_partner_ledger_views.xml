@@ -8,10 +8,14 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='target_move']" position="after">
                 <field name="result_selection"/>
+                <field name="partner_id" placeholder="All Parties (or select a specific party)"/>
                 <field name="amount_currency" groups="base.group_multi_currency"/>
                 <newline/>
                 <field name="reconciled"/>
                 <newline/>
+            </xpath>
+            <xpath expr="//button[@name='check_report']" position="after">
+                <button name="action_view_ledger" string="View Ledger" type="object" class="btn-primary"/>
             </xpath>
         </field>
     </record>

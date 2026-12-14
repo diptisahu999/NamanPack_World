@@ -6,6 +6,7 @@
     'depends': ['web', 'auth_signup', 'auth_passkey'],
     'data': [
         'views/web_layout_templates.xml',
+        'views/res_partner_views.xml',
     ],
     'assets': {
         'web.assets_backend': [
