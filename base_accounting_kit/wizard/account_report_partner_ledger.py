@@ -32,21 +32,59 @@ class AccountPartnerLedger(models.TransientModel):
                                      help="It adds the currency column on report if the "
                                           "currency differs from the company currency.")
     reconciled = fields.Boolean('Reconciled Entries')
+    partner_id = fields.Many2one('res.partner', string='Party')
 
     def _print_report(self, data):
         data = self.pre_print_report(data)
         data['form'].update({'reconciled': self.reconciled,
-                             'amount_currency': self.amount_currency})
+                             'amount_currency': self.amount_currency,
+                             'partner_id': self.partner_id.id})
         return self.env.ref(
             'base_accounting_kit.action_report_partnerledger').report_action(
             self, data=data)
+
+    def action_view_ledger(self):
+        """Open the filtered journal items (ledger) directly in list view."""
+        self.ensure_one()
+        domain = [('display_type', 'not in', ('line_section', 'line_note'))]
+        if self.partner_id:
+            domain.append(('partner_id', '=', self.partner_id.id))
+        else:
+            domain.append(('partner_id', '!=', False))
+        if self.target_move == 'posted':
+            domain.append(('parent_state', '=', 'posted'))
+        if self.date_from:
+            domain.append(('date', '>=', self.date_from))
+        if self.date_to:
+            domain.append(('date', '<=', self.date_to))
+        if self.journal_ids:
+            domain.append(('journal_id', 'in', self.journal_ids.ids))
+        if self.result_selection == 'customer':
+            domain.append(('account_id.account_type', '=', 'asset_receivable'))
+        elif self.result_selection == 'supplier':
+            domain.append(('account_id.account_type', '=', 'liability_payable'))
+        else:
+            domain.append(('account_id.account_type', 'in', ('asset_receivable', 'liability_payable')))
+        if not self.reconciled:
+            domain.append(('full_reconcile_id', '=', False))
+
+        title = f"Partner Ledger - {self.partner_id.display_name}" if self.partner_id else "Partner Ledger"
+        return {
+            'name': title,
+            'type': 'ir.actions.act_window',
+            'res_model': 'account.move.line',
+            'view_mode': 'list,form',
+            'domain': domain,
+            'context': {'search_default_group_by_partner': 1} if not self.partner_id else {},
+        }
 
     def action_print_xlsx(self):
         """Export the partner ledger to xlsx."""
         self.ensure_one()
         data = self.pre_print_report(self._xlsx_base_data())
         data['form'].update({'reconciled': self.reconciled,
-                             'amount_currency': self.amount_currency})
+                             'amount_currency': self.amount_currency,
+                             'partner_id': self.partner_id.id})
         report_model = self.env[
             'report.base_accounting_kit.report_partnerledger']
         values = report_model._get_report_values(None, data)
