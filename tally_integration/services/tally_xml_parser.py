@@ -334,10 +334,19 @@ def parse_stock_items_from_xml(root):
                     "amount": b_amt,
                 })
 
+        additional_uom = _clean_text(s, "ADDITIONALUNITS", "")
+        conversion = _clean_float(s, "CONVERSION", 0.0)
+        denominator = _clean_float(s, "DENOMINATOR", 0.0)
+        nos_per_box = 0.0
+        if additional_uom and conversion > 0 and denominator > 0:
+            nos_per_box = max(conversion, denominator) / min(conversion, denominator)
+
         items.append({
             "name": name,
             "parent_group": _clean_text(s, "PARENT", "Primary"),
             "base_uom": _clean_text(s, "BASEUNITS", "Nos"),
+            "additional_uom": additional_uom,
+            "nos_per_box": nos_per_box,
             "hsn_code": _clean_text(s, "HSNCODE", "") or _clean_text(s, "HSNDESCRIPTION", ""),
             "barcode": barcode,
             "part_no": part_no,
