@@ -8,6 +8,10 @@
             <xpath expr="//field[@name='order_line']/list//field[@name='product_uom_qty']" position="before">
                 <field name="x_qtty_box" optional="show"/>
             </xpath>
+            <xpath expr="//field[@name='order_line']/list//field[@name='price_unit']" position="before">
+                <field name="x_earlier_rate" optional="show" readonly="1"/>
+                <field name="x_earlier_rate_info" optional="hide" readonly="1"/>
+            </xpath>
         </field>
     </record>
 </odoo>

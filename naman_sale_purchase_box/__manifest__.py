@@ -4,7 +4,7 @@
     'version': '19.0.1.0.0',
     'category': 'Sales/Purchase',
     'summary': 'Fetch Nos per Box/Pack on Sale and Purchase order lines and PDF reports',
-    'depends': ['sale', 'purchase', 'naman_manufacturing_custom'],
+    'depends': ['sale', 'purchase', 'account', 'naman_manufacturing_custom'],
     'data': [
         'views/sale_order_views.xml',
         'views/purchase_order_views.xml',
