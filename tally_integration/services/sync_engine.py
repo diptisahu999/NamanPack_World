@@ -857,6 +857,8 @@ class SyncEngine:
             "uom_id": uom.id if uom else False,
             "company_id": self.company.id,
         }
+        if "x_qtty_box" in Product._fields and data.get("nos_per_box"):
+            vals["x_qtty_box"] = float(data["nos_per_box"])
         parent_group = (data.get("parent_group") or "").strip()
         if parent_group and parent_group.lower() != "primary":
             category = self.env["product.category"].search([
