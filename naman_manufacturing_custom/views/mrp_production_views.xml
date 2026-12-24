@@ -5,6 +5,17 @@
         <field name="model">mrp.production</field>
         <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
         <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_assign']" position="after">
+                <button name="action_manufacture_available_qty"
+                        string="Manufacture Available Qty"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state not in ('confirmed', 'progress') or x_max_producible_qty &lt;= 0 or x_max_producible_qty &gt;= product_qty"/>
+            </xpath>
+            <xpath expr="//div[@name='bom_div']" position="after">
+                <field name="x_max_producible_qty" readonly="1"/>
+                <!-- <field name="x_limiting_component_id" readonly="1" invisible="not x_limiting_component_id"/> -->
+            </xpath>
             <xpath expr="//group[@name='group_extra_info']" position="inside">
                 <group string="Shift &amp; Machine Run">
                     <field name="x_under_group"/>
@@ -37,6 +48,7 @@
         <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
         <field name="arch" type="xml">
             <xpath expr="//list" position="inside">
+                <field name="x_max_producible_qty" optional="show"/>
                 <field name="x_under_group" optional="show"/>
                 <field name="x_operator" optional="show"/>
                 <field name="x_machine" optional="show"/>
