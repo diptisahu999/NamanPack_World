@@ -521,7 +521,7 @@ DEFAULT_FETCH = {
                "IsBillWiseOn,CurrencyName,LedGSTRegDetails,LedMailingDetails," + IDENTITY_FETCH),
     "Unit": "Name,OriginalName,DecimalPlaces,GSTRepUOM,IsSimpleUnit," + IDENTITY_FETCH,
     "StockGroup": "Name,Parent," + IDENTITY_FETCH,
-    "StockItem": ("Name,Parent,BaseUnits,MailingName,PartNo,Barcode,HSNCode,HSNDescription,Description,"
+    "StockItem": ("Name,Parent,BaseUnits,AdditionalUnits,Conversion,Denominator,MailingName,PartNo,Barcode,HSNCode,HSNDescription,Description,"
                   "StandardCost,StandardPrice,OpeningBalance,OpeningValue,OpeningRate,ClosingBalance,"
                   "ClosingValue,ClosingRate,BatchAllocations," + IDENTITY_FETCH),
     "CostCentre": "Name,Parent,CategoryName," + IDENTITY_FETCH,
