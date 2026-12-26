@@ -11,6 +11,7 @@
                         <group string="Packaging &amp; Weight Config">
                             <field name="x_under_group"/>
                             <field name="uom_id" string="Unit of Measure"/>
+                            <field name="x_alt_uom_id"/>
                             <field name="x_brand"/>
                             <field name="x_matl_core"/>
                             <field name="x_micron"/>
@@ -59,6 +60,7 @@
                 <field name="x_brand" optional="show"/>
                 <field name="x_matl_core" optional="show"/>
                 <field name="x_micron" optional="show"/>
+                <field name="x_alt_uom_id" optional="show"/>
                 <field name="x_qtty_box" optional="show"/>
                 <field name="x_matl_wt" optional="show"/>
                 <field name="x_core_wt" optional="show"/>
@@ -78,6 +80,7 @@
                 <field name="x_brand" optional="show"/>
                 <field name="x_matl_core" optional="show"/>
                 <field name="x_micron" optional="show"/>
+                <field name="x_alt_uom_id" optional="show"/>
                 <field name="x_qtty_box" optional="show"/>
                 <field name="x_matl_wt" optional="show"/>
                 <field name="x_core_wt" optional="show"/>

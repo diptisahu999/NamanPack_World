@@ -21,4 +21,5 @@ class ProductTemplate(models.Model):
     x_matl_wt = fields.Float(string='Material Wt (Grams/Kgs)')
     x_core_wt = fields.Float(string='Core Wt (Grams/Kgs)')
     x_gr_wgt = fields.Float(string='Gross Wt (Grams/Kgs)')
+    x_alt_uom_id = fields.Many2one('uom.uom', string='Alternative Unit', help="Alternate unit from Tally (e.g., Box, Nos, Pkts, Guni, MT)")
     x_qtty_box = fields.Float(string='Nos per Box/Pack')
