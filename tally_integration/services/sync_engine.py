@@ -1360,6 +1360,18 @@ class SyncEngine:
             "Purchase Account" if is_purchase_side else "Sales Account", default_type=default_acc_type)
 
         price_digits = self.env["decimal.precision"].precision_get("Product Price")
+        inferred_gst_rate = 0.0
+        if inv_entries and tax_entries and all(r == 0.0 for _, r in tax_signatures):
+            total_inv_amt = sum(abs(float(ie.get("amount") or 0.0)) for ie in inv_entries)
+            total_tax_amt = abs(sum(float(amt or 0.0) for _, amt, _ in tax_entries))
+            if total_inv_amt > 0 and total_tax_amt > 0:
+                raw_rate = (total_tax_amt / total_inv_amt) * 100.0
+                for slab in (5.0, 12.0, 18.0, 28.0):
+                    if abs(raw_rate - slab) <= 0.15:
+                        raw_rate = slab
+                        break
+                inferred_gst_rate = round(raw_rate, 2)
+
         lines, exact_lines = [], []
         for ie in inv_entries:
             product = self._get_or_create_product(ie.get("item"))
@@ -1374,10 +1386,12 @@ class SyncEngine:
             account = (self._account_for_ledger(ie["account_ledger"], default_type=default_acc_type)
                        if ie.get("account_ledger") else default_account)
             item_tax_ids = []
-            item_gst_rate = abs(float(ie.get("gst_rate") or 0.0))
+            item_gst_rate = abs(float(ie.get("gst_rate") or 0.0)) or inferred_gst_rate
             if item_gst_rate:
-                interstate = bool(partner and partner.state_id and self.company.state_id
-                                  and partner.state_id != self.company.state_id)
+                has_igst = any("igst" in led.lower() for led, _, _ in tax_entries)
+                interstate = has_igst or bool(
+                    partner and partner.state_id and self.company.state_id
+                    and partner.state_id != self.company.state_id)
                 if interstate:
                     item_tax_ids = self._find_or_create_tax(
                         "IGST %.2f%%" % item_gst_rate, rate=item_gst_rate, tax_type=tax_type).ids
