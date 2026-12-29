@@ -5,11 +5,25 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//sheet/div[@name='button_box']" position="inside">
+                <button name="action_view_year_history"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-history"
+                        invisible="not partner_id">
+                    <field name="x_year_history_count" widget="statinfo" string="Year History"/>
+                </button>
+            </xpath>
             <xpath expr="//field[@name='order_line']/list//field[@name='product_uom_qty']" position="before">
                 <field name="x_qtty_box" optional="show"/>
             </xpath>
             <xpath expr="//field[@name='order_line']/list//field[@name='price_unit']" position="before">
                 <field name="x_earlier_rate" optional="show" readonly="1"/>
+                <button name="action_view_earlier_rate_history"
+                        type="object"
+                        icon="fa-history"
+                        title="View this year's previous orders &amp; invoices for this customer &amp; product"
+                        invisible="display_type or not product_id or not parent.partner_id"/>
                 <field name="x_earlier_rate_info" optional="hide" readonly="1"/>
             </xpath>
         </field>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_naman_sale_year_history_wizard_form" model="ir.ui.view">
+        <field name="name">naman.sale.year.history.wizard.form</field>
+        <field name="model">naman.sale.year.history.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Calendar Year Order &amp; Rate History">
+                <field name="mode" invisible="1"/>
+                <field name="order_id" invisible="1"/>
+                <field name="order_line_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="can_apply_rate" invisible="1"/>
+                <field name="total_lines_count" invisible="1"/>
+
+                <group>
+                    <group>
+                        <field name="partner_id" readonly="1"/>
+                        <field name="product_id" readonly="1" invisible="mode != 'product'"/>
+                        <field name="target_uom_id" readonly="1" invisible="mode != 'product'"/>
+                    </group>
+                    <group>
+                        <field name="year_label" readonly="1"/>
+                        <field name="total_orders_count" readonly="1"/>
+                        <field name="total_invoices_count" readonly="1"/>
+                    </group>
+                </group>
+
+                <!-- Product Mode: Customer + Product rate history -->
+                <div class="alert alert-info" role="alert"
+                     invisible="mode != 'product' or item_line_ids">
+                    No previous confirmed Sales Orders or posted Invoices found for this customer and product in the current calendar year.
+                </div>
+
+                <field name="item_line_ids" invisible="mode != 'product' or not item_line_ids">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="doc_date" readonly="1"/>
+                        <field name="doc_type" widget="badge" readonly="1"
+                               decoration-info="doc_type == 'so'"
+                               decoration-success="doc_type == 'inv'"/>
+                        <field name="doc_name" readonly="1"/>
+                        <field name="x_qtty_box" optional="show" readonly="1"/>
+                        <field name="quantity" readonly="1"/>
+                        <field name="uom_id" readonly="1"/>
+                        <field name="price_unit" readonly="1"/>
+                        <field name="discount" optional="show" readonly="1"/>
+                        <field name="net_rate" string="Net Rate (Current UoM)" readonly="1" decoration-bf="1"/>
+                        <field name="price_subtotal" optional="hide" readonly="1"/>
+                        <field name="currency_id" column_invisible="1"/>
+                        <button name="action_apply_rate"
+                                type="object"
+                                icon="fa-check"
+                                title="Apply this Net Rate to the current order line"
+                                invisible="not parent.can_apply_rate"/>
+                        <button name="action_open_document"
+                                type="object"
+                                icon="fa-external-link"
+                                title="Open Document"/>
+                    </list>
+                </field>
+
+                <!-- Customer Mode: All orders & invoices + all product lines for this year -->
+                <div class="alert alert-info" role="alert"
+                     invisible="mode != 'customer' or doc_line_ids">
+                    No previous confirmed Sales Orders or posted Invoices found for this customer in the current calendar year.
+                </div>
+
+                <notebook invisible="mode != 'customer' or not doc_line_ids">
+                    <page string="Orders &amp; Invoices" name="year_docs">
+                        <field name="doc_line_ids">
+                            <list editable="bottom" create="0" delete="0">
+                                <field name="doc_date" readonly="1"/>
+                                <field name="doc_type" widget="badge" readonly="1"
+                                       decoration-info="doc_type == 'so'"
+                                       decoration-success="doc_type == 'inv'"/>
+                                <field name="doc_name" readonly="1"/>
+                                <field name="partner_id" optional="hide" readonly="1"/>
+                                <field name="product_summary" readonly="1"/>
+                                <field name="amount_untaxed" readonly="1"/>
+                                <field name="amount_total" readonly="1"/>
+                                <field name="currency_id" column_invisible="1"/>
+                                <button name="action_open_document"
+                                        type="object"
+                                        icon="fa-external-link"
+                                        title="Open Document"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="All Product Lines" name="year_item_lines">
+                        <field name="item_line_ids">
+                            <list editable="bottom" create="0" delete="0">
+                                <field name="doc_date" readonly="1"/>
+                                <field name="doc_type" widget="badge" readonly="1"
+                                       decoration-info="doc_type == 'so'"
+                                       decoration-success="doc_type == 'inv'"/>
+                                <field name="doc_name" readonly="1"/>
+                                <field name="product_id" readonly="1"/>
+                                <field name="x_qtty_box" optional="show" readonly="1"/>
+                                <field name="quantity" readonly="1"/>
+                                <field name="uom_id" readonly="1"/>
+                                <field name="price_unit" readonly="1"/>
+                                <field name="discount" optional="show" readonly="1"/>
+                                <field name="net_rate" readonly="1" decoration-bf="1"/>
+                                <field name="price_subtotal" readonly="1"/>
+                                <field name="currency_id" column_invisible="1"/>
+                                <button name="action_open_document"
+                                        type="object"
+                                        icon="fa-external-link"
+                                        title="Open Document"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+
+                <footer>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

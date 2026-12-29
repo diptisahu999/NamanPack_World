@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_naman_sale_year_history_wizard_user,naman.sale.year.history.wizard.user,model_naman_sale_year_history_wizard,base.group_user,1,1,1,1
+access_naman_sale_year_history_doc_user,naman.sale.year.history.doc.user,model_naman_sale_year_history_doc,base.group_user,1,1,1,1
+access_naman_sale_year_history_line_user,naman.sale.year.history.line.user,model_naman_sale_year_history_line,base.group_user,1,1,1,1

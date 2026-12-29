@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 
 class SaleOrderLine(models.Model):
@@ -173,3 +174,25 @@ class SaleOrderLine(models.Model):
         if src_currency and dst_currency and src_currency != dst_currency and company:
             rate = src_currency._convert(rate, dst_currency, company, conv_date)
         return rate
+
+    def action_view_earlier_rate_history(self):
+        """Open a popup listing all previous orders and invoices for this customer and product this year."""
+        self.ensure_one()
+        if not self.order_id.partner_id:
+            raise UserError(_("Please select a Customer on the order first."))
+        if not self.product_id:
+            raise UserError(_("Please select a Product on the line first."))
+
+        wizard = self.env['naman.sale.year.history.wizard'].create_from_order_line(self)
+        return {
+            'name': _(
+                "Rate History (%s) — %s",
+                wizard.year_label,
+                self.product_id.display_name,
+            ),
+            'type': 'ir.actions.act_window',
+            'res_model': 'naman.sale.year.history.wizard',
+            'res_id': wizard.id,
+            'view_mode': 'form',
+            'target': 'new',
+        }
